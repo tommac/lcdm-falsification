@@ -1,0 +1,7 @@
+'LcdmCert.static_fixed_ruler_duality_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.static_duality_factor_three_at_z2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.weyl_shrinking_ruler_restores_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.normal_eq_global_min_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.cauchy_schwarz_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.free_cmb_3d_chi2_gt_5430' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LcdmCert.conservative_free_cmb_3d_chi2_gt_4170' depends on axioms: [propext, Classical.choice, Quot.sound]

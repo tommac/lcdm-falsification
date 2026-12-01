@@ -1,0 +1,6 @@
+name = "LcdmCert"
+version = "0.1.0"
+defaultTargets = ["LcdmCert"]
+
+[[lean_lib]]
+name = "LcdmCert"

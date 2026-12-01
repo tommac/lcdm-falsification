@@ -1,0 +1,11 @@
+import LcdmCert
+
+open LcdmCert
+
+#print axioms static_fixed_ruler_duality_violation
+#print axioms static_duality_factor_three_at_z2
+#print axioms weyl_shrinking_ruler_restores_duality
+#print axioms normal_eq_global_min_identity
+#print axioms cauchy_schwarz_12
+#print axioms free_cmb_3d_chi2_gt_5430
+#print axioms conservative_free_cmb_3d_chi2_gt_4170

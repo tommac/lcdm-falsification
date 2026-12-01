@@ -22,6 +22,7 @@ We test three foundational pillars of the standard ΛCDM cosmological model—co
 | [`paper.bib`](paper.bib) | Structured BibTeX references |
 | [`lcdm-falsification-figure.pdf`](lcdm-falsification-figure.pdf) | Vector PDF figure |
 | [`research/`](research/) | Archived Pantheon+ `STAT+SYS` covariance, DESI DR2 BAO covariance, and FIRAS dipole tables |
+| [`LcdmCert/`](LcdmCert/) | Zero-dependency Lean 4.35.0 formalization (`lake build && lake env leanchecker --fresh`) |
 | [`anc/`](anc/) | Verification scripts (`anc/verify.py`, `anc/check_lcdm_falsification.py`) and recorded output (`anc/verification-output.txt`) |
 
 ## Checking the computations
@@ -29,6 +30,9 @@ We test three foundational pillars of the standard ΛCDM cosmological model—co
 ```bash
 python3 anc/verify.py
 python3 anc/check_lcdm_falsification.py
+lake build
+lake env lean AxiomAudit.lean
+lake env leanchecker --fresh
 ```
 
 ## Citing this paper

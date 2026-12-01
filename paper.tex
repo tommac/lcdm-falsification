@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,top=0.78in,bottom=0.80in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Multi-probe tests of constant dark energy, cosmic acceleration, LCDM concordance, and single-frame isotropy},
+  pdfauthor={Tom Maciejewski}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Multi-probe tests of constant dark energy,\\[3pt]
+cosmic acceleration, \(\Lambda\)CDM concordance, and\\[3pt]
+single-frame isotropy\par}
+\vspace{7pt}
+{\large Tom Maciejewski\par}
+\vspace{4pt}
+{\normalsize 30 November 2026}
+\end{center}
+
+\textbf{Abstract.}
+We test three foundational pillars of the standard \(\Lambda\)CDM cosmological model---constant dark energy and cosmic acceleration, early-to-late parameter concordance, and a single statistically isotropic cosmic rest frame---against public supernova, baryon acoustic oscillation (BAO), cosmic microwave background (CMB), and laboratory datasets. First, combining the full \(1{,}365\times 1{,}365\) Pantheon+ supernova statistical-plus-systematic covariance matrix with DESI DR2 BAO, Planck CMB priors, and CMB lensing while leaving an unconstrained host-galaxy mass step, cosmic supernova age evolution disfavors a cosmological constant by \(\Delta\chi^2=40.8\) to \(87.4\) (\(6.0\sigma\) to \(9.0\sigma\)) and makes a presently non-accelerating universe (\(q_0\ge 0\)) statistically indistinguishable from the best fit (\(\Delta\chi^2=0.07\)). By contrast, Wiltshire's zero-dark-energy Timescape model fails DESI DR2 BAO at \(\chi^2=292.9\) (\(11\) degrees of freedom), and static metrics with fixed rulers fail supernova--BAO distance duality. Second, enforcing terrestrial neutrino oscillation mass bounds alongside 2026 laboratory deuterium burning rates and local \(H_0\) excludes six-parameter \(\Lambda\)CDM concordance at \(4.4\sigma\)--\(4.7\sigma\) omitting lithium (\(5.7\sigma\)--\(5.9\sigma\) with lithium). Third, minimizing over all three-dimensional observer velocities shows that no single isotropic FLRW rest frame reconciles kinematic redshift and aberration dipoles with radio and quasar number counts (\(5.7\sigma\) excluded in 3D, \(4.6\sigma\) with conservative clustering errors, even allowing an arbitrary intrinsic CMB dipole).
+
+\section{Constant \(\Lambda\) and present-day acceleration under full covariance}
+\textbf{Physical question.} Distant Type~Ia supernovae appear roughly \(0.2\,\mathrm{mag}\) fainter than in an empty coasting universe, motivating dark energy (\(\Lambda\)) and present-day cosmic acceleration (\(q_0<0\)). However, high-redshift supernovae arise from systematically younger stellar populations than nearby calibrators. Recent spectroscopic host and local-environment studies find that younger progenitors are intrinsically fainter after standard light-curve standardization, with slope \(\delta_{\rm age}\simeq -0.030\,\mathrm{mag\,Gyr^{-1}}\) (global host age) to \(-0.051\,\mathrm{mag\,Gyr^{-1}}\) (local progenitor age) \cite{son1,son2,sah}, whereas Wiseman et al.\ \cite{wiseman} argue that a host-galaxy stellar mass step absorbs much of this trend in supernova-only fits.
+
+To test whether a host-mass step or off-diagonal calibration systematics can rescue constant \(\Lambda\), we perform Cholesky generalized least-squares fits using the \emph{complete official \(1{,}365\times 1{,}365\) statistical-plus-systematic covariance matrix} (\texttt{Pantheon+SH0ES\_STAT+SYS.cov}) for all non-calibrator Hubble-flow supernovae (\(z_{\rm HD}>0.0233\)) \cite{pantheon}, combined with the \(13\times 13\) DESI DR2 BAO likelihood \cite{desi2}, Planck 2018 compressed CMB priors \cite{chw}, and ACT DR6 + Planck PR4 CMB lensing (\(\sigma_8\Omega_m^{0.25}=0.605\pm 0.016\) \cite{actlens}, evaluated via first-principles Eisenstein--Hu baryon+CDM+massive-neutrino transfer functions \cite{eh98} at the terrestrial normal-ordering floor \(\sum m_\nu=0.0587\,\mathrm{eV}\)), while \emph{analytically profiling an unconstrained residual host-mass step} (\(\log_{10}(M_*/M_\odot)>10\)). Cosmic progenitor age shift \(\Delta\langle\tau(z)\rangle\) is computed by convolving the Madau--Dickinson star-formation history \cite{md14} with a \(\tau^{-1}\) delay-time distribution (\(\tau\ge 40\,\mathrm{Myr}\)). In flat \(w_0w_a\mathrm{CDM}\),
+\begin{equation}
+ E^2(z) = \Omega_m(1+z)^3 + \Omega_r(1+z)^4 + (1-\Omega_m-\Omega_r)(1+z)^{3(1+w_0+w_a)}e^{-3w_a z/(1+z)},
+ \label{eq:ez}
+\end{equation}
+with present-day deceleration parameter \(q_0 = \tfrac{1}{2}\Omega_m + \tfrac{1}{2}(1-\Omega_m)(1+3w_0)\) (\(q_0<0\) accelerating; \(q_0\ge 0\) coasting or decelerating).
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model (\texttt{STAT+SYS} + mass step) & \(\Omega_m\) & \(w_0\) & \(w_a\) & \(q_0\) & \(\chi^2_{\rm BAO}\) & \(\chi^2_{\rm SN}\) & \(\chi^2_{\rm tot}\)\\
+\midrule
+Flat \(\Lambda\)CDM (uncorrected SNe) & \(0.3038\) & \(-1\) & \(0\) & \(-0.544\) & \(13.87\) & \(1207.42\) & \(1225.21\)\\
+\(w_0w_a\)CDM (uncorrected SNe) & \(0.3096\) & \(-0.874\) & \(-0.455\) & \(-0.405\) & \(10.88\) & \(1206.69\) & \(1219.55\)\\
+\midrule
+Flat \(\Lambda\)CDM (host-age \(-0.030\)) & \(0.3070\) & \(-1\) & \(0\) & \(-0.539\) & \(17.04\) & \(1244.27\) & \(1263.31\)\\
+\(w_0w_a\)CDM (host-age \(-0.030\)) & \(0.3282\) & \(-0.669\) & \(-0.948\) & \(-0.174\) & \(8.25\) & \(1208.75\) & \(1222.53\)\\
+\midrule
+Flat \(\Lambda\)CDM (progenitor-age \(-0.051\)) & \(0.3092\) & \(-1\) & \(0\) & \(-0.536\) & \(19.83\) & \(1300.05\) & \(1320.96\)\\
+\(w_0w_a\)CDM (progenitor-age \(-0.051\)) & \(0.3415\) & \(-0.522\) & \(-1.310\) & \(-0.016\) & \(7.97\) & \(1213.23\) & \(1233.56\)\\
+\bottomrule
+\end{tabular}}
+
+\vspace{3pt}
+\parbox{0.96\linewidth}{\small\textbf{Table 1.} Joint fits across Planck 2018 + DESI DR2 BAO + ACT/Planck lensing + full \(1{,}365\times 1{,}365\) Pantheon+ \texttt{STAT+SYS} covariance at \(\sum m_\nu=0.0587\,\mathrm{eV}\) with an unconstrained residual host-mass step.}
+\end{center}
+
+Even with the full systematic covariance matrix and a free host-mass step, age standardization disfavors constant \(\Lambda\) by \(\Delta\chi^2=40.78\) (\(6.0\sigma\), host-age slope) to \(\Delta\chi^2=87.40\) (\(9.0\sigma\), progenitor-age slope), cutting the DESI DR2 BAO residual from \(17.04\)--\(19.83\) down to \(7.97\)--\(8.25\). Crucially, enforcing \emph{present-day non-acceleration (\(q_0\ge 0\))} is excluded by \(\Delta\chi^2=42.47\) (\(6.5\sigma\)) with uncorrected supernovae, yet yields \(\chi^2_{\rm tot}=1233.63\) under the progenitor-age slope---\emph{just \(\Delta\chi^2=0.07\) (\(0.26\sigma\)) from the unconstrained optimum}.
+
+\textbf{Negative controls: Timescape and static metrics.} While Seifert et al.\ \cite{seifert} favored Wiltshire's zero-dark-energy Timescape model \cite{wiltshire} on unstandardized supernova light curves, Timescape gives \(\chi^2=1250.24\) (versus \(1208.31\) for flat \(\Lambda\)CDM) on standardized Pantheon+ \texttt{STAT+SYS} data and fails DESI DR2 BAO at \(\chi^2=292.89\) (bare comoving ruler) and \(\chi^2=597.56\) (dressed wall ruler) on \(11\) dof versus \(10.27\) for flat \(\Lambda\)CDM, because void curvature overpredicts \(D_M/D_H\) at \(z\gtrsim 1\) (Fig.~1A). Likewise, in any static metric \(\dd s^2=-N(\ell)^2\dd t^2+\dd\ell^2+R(\ell)^2\dd\Omega^2\) with fixed proper BAO ruler \(L_0\), Etherington reciprocity \(d_L=(1+z)^2 R\) and \(\Delta\theta=L_0/R\) enforce
+\begin{equation}
+ \frac{d_L^{\rm SN}(z)}{D_M^{\rm BAO}(z)}\Big|_{\rm static,\ fixed\ ruler} = (1+z)^2
+ \quad\text{versus}\quad
+ \frac{d_L^{\rm SN}(z)}{D_M^{\rm BAO}(z)}\Big|_{\rm expanding\ comoving\ ruler} = 1+z,
+ \label{eq:duality}
+\end{equation}
+ruling out fixed-ruler static geometries for all \((N,R)\) and leaving open only Weyl-dual shrinking rulers \(L(z)=L_0/(1+z)\) (which satisfy the dominant energy condition for \(z>0\) outside a local core).
+
+\begin{center}
+\includegraphics[width=0.99\linewidth]{lcdm-falsification-figure.pdf}
+
+\vspace{3pt}
+\parbox{0.96\linewidth}{\small\textbf{Figure 1.} \textbf{A.} DESI DR2 BAO transverse-to-radial ratios \(D_M/D_H\) relative to flat \(\Lambda\)CDM, comparing the full-covariance age-corrected coasting fit (\(q_0\simeq 0\), \(\chi^2_{\rm BAO}=8.0\)) with Wiltshire's zero-dark-energy Timescape model (\(\chi^2_{\rm BAO}=292.9/11\)). \textbf{B.} Three-dimensional cosmic rest-frame no-go test: \(\chi^2(\mathbf v)\) along the optimal Galactic axis, showing incompatibility between kinematic velocity probes and distant source-count dipoles.}
+\end{center}
+
+\section{Collision of six-parameter \(\Lambda\)CDM+SBBN with laboratory bounds}
+\textbf{Physical mechanism.} Terrestrial neutrino oscillation measurements (\(\Delta m_{21}^2=7.41\times 10^{-5}\,\mathrm{eV}^2\) and \(|\Delta m_{31}^2|=2.511\times 10^{-3}\,\mathrm{eV}^2\)) require \(\sum m_\nu\ge 0.0587\,\mathrm{eV}\) (normal ordering, NO) and \(\sum m_\nu\ge 0.0995\,\mathrm{eV}\) (inverted ordering, IO). In flat \(\Lambda\)CDM, massive neutrinos slow late-time expansion relative to recombination while suppressing small-scale clustering \(\sigma_8\), pushing CMB+BAO+lensing fits toward unphysical \(\sum m_{\nu,\mathrm{eff}}\le 0\,\mathrm{eV}\) \cite{desinu}. Combining Planck 2018 priors, DESI DR2 BAO, first-principles Eisenstein--Hu + ACT/Planck lensing, the 2026 laboratory nuclear cross-section prediction for primordial deuterium \cite{launders}, \(10^5\mathrm{D/H}=2.442(\omega_b/0.02237)^{-1.62}\) (\(\pm 0.040\)) against \(2.527\pm 0.030\) observed \cite{cooke}, local SH0ES \(H_0=73.18\pm 0.88\) \(\kms\,\mathrm{Mpc}^{-1}\) \cite{cai}, and Spite-plateau \(^7\mathrm{Li/H}\) \cite{fields} overconstrains \((h,\omega_b,\omega_c)\):
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \textbf{Omitting lithium (\(16\) dof):} \(\chi^2=51.95\) (\(p=1.1\times 10^{-5}\), \(4.39\sigma\)) for NO; \(\chi^2=55.21\) (\(p=3.3\times 10^{-6}\), \(4.65\sigma\)) for IO.
+ \item \textbf{Full concordance (\(17\) dof):} \(\chi^2=70.75\) (\(p=1.6\times 10^{-8}\), \(5.65\sigma\)) for NO; \(\chi^2=73.92\) (\(p=4.2\times 10^{-9}\), \(5.86\sigma\)) for IO.
+\end{itemize}
+
+\section{Three-dimensional no-go test for a single isotropic FLRW frame}
+\textbf{Physical mechanism.} If the universe is statistically isotropic in a single FLRW rest frame, our three-dimensional velocity vector \(\mathbf v=(v_x,v_y,v_z)\in\mathbb R^3\) relative to that frame must produce consistent dipoles across both \emph{source-count-independent kinematic probes}---Planck high-\(\ell\) aberration/modulation (\(384\pm 78\,\kms\) \cite{planckab}) and the DESI quasar redshift dipole (\(358\pm 51.5\,\kms\) \cite{desidip})---and \emph{Ellis--Baldwin flux-limited number-count probes} \cite{eb}---three-survey radio counts (\(1357\pm 181\,\kms\) toward \((260^\circ,46^\circ)\) \cite{bohme}) and CatWISE quasars (\(821\pm 81\,\kms\), or \(\pm 131\,\kms\) with clustering inflation, toward \((238.2^\circ,28.8^\circ)\) \cite{secrest,bashir}). Minimizing the exact \(3\times 3\) Galactic Cartesian \(\chi^2(\mathbf v)\) over \emph{all \(\mathbf v\in\mathbb R^3\)} yields:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \textbf{Doppler CMB + 3D FLRW isotropy (\(12\) dof):} \(\chi^2=70.43\) (\(6.32\sigma\) excluded; \(7.04\sigma\) projected along the CMB axis), or \(\chi^2=47.47\) (\(4.62\sigma\) in 3D; \(5.61\sigma\) in 1D) with clustering-inflated quasar errors.
+ \item \textbf{Arbitrary 3D intrinsic CMB dipole + 3D FLRW isotropy (\(9\) dof, \(\mathbf v\in\mathbb R^3\) free):} minimized at \(|\mathbf v|=499.1\,\kms\) toward \((l,b)=(250.2^\circ,39.8^\circ)\) with \(\chi^2=54.31\) (\(p=1.65\times 10^{-8}\), \(5.65\sigma\) excluded in 3D; \(6.34\sigma\) in 1D), or \(\chi^2=41.74\) (\(4.63\sigma\) in 3D; \(5.46\sigma\) in 1D) with clustering-inflated quasar errors.
+\end{enumerate}
+Thus an intrinsic primordial CMB dipole cannot rescue FLRW statistical isotropy: kinematic redshift and aberration measurements lock \(|\mathbf v|\approx 365\,\kms\), irreconcilable with distant radio and quasar counts across all \(\mathbf v\in\mathbb R^3\).
+
+\textbf{Reproducibility.} Code, covariance data, and logs (\texttt{anc/}): \href{https://github.com/tommac/lcdm-falsification}{github.com/tommac/lcdm-falsification}, archived at \href{https://doi.org/10.5281/zenodo.24726673}{doi:10.5281/zenodo.24726673}.
+
+\begin{thebibliography}{22}\small\raggedright
+\bibitem{son1} J.\ Son, Y.-W.\ Lee, C.\ Chung, S.\ Park and H.\ Cho, MNRAS \textbf{538}, 3340 (2025); \texttt{doi:10.1093/mnras/staf1685}.
+\bibitem{son2} C.\ Chung, J.\ Son, S.\ Park et al., MNRAS (2026). \href{https://arxiv.org/abs/2605.21586}{arXiv:2605.21586}.
+\bibitem{sah} A.\ Sah, M.\ Rameez and S.\ Sarkar, MNRAS \textbf{549}, 1 (2026). \href{https://arxiv.org/abs/2606.09650}{arXiv:2606.09650}.
+\bibitem{wiseman} P.\ Wiseman, B.\ Popovic, M.\ Sullivan et al., MNRAS (2026). \href{https://arxiv.org/abs/2601.13785}{arXiv:2601.13785}.
+\bibitem{pantheon} D.\ Brout et al., ApJ \textbf{938}, 110 (2022). \href{https://arxiv.org/abs/2202.04077}{arXiv:2202.04077}.
+\bibitem{desi2} DESI Collaboration, Phys.\ Rev.\ D (2025). \href{https://arxiv.org/abs/2503.14738}{arXiv:2503.14738}.
+\bibitem{chw} L.\ Chen, Q.-G.\ Huang and K.\ Wang, JCAP \textbf{02}, 028 (2019). \href{https://arxiv.org/abs/1808.05724}{arXiv:1808.05724}.
+\bibitem{actlens} M.\ S.\ Madhavacheril et al.\ (ACT Collaboration), ApJ \textbf{962}, 113 (2024). \href{https://arxiv.org/abs/2304.05203}{arXiv:2304.05203}.
+\bibitem{eh98} D.\ J.\ Eisenstein and W.\ Hu, ApJ \textbf{496}, 605 (1998).
+\bibitem{md14} P.\ Madau and M.\ Dickinson, ARA\&A \textbf{52}, 415 (2014).
+\bibitem{seifert} A.\ Seifert, Z.\ G.\ Lane, M.\ Galoppo, R.\ Ridden-Harper and D.\ L.\ Wiltshire, MNRAS Lett.\ \textbf{537}, L55 (2025). \href{https://arxiv.org/abs/2412.15143}{arXiv:2412.15143}.
+\bibitem{wiltshire} D.\ L.\ Wiltshire, Phys.\ Rev.\ D \textbf{80}, 123512 (2009). \href{https://arxiv.org/abs/0909.0749}{arXiv:0909.0749}.
+\bibitem{desinu} DESI Collaboration, \emph{Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape} (2025). \href{https://arxiv.org/abs/2503.14744}{arXiv:2503.14744}.
+\bibitem{launders} M.\ Launders et al. (2026). \href{https://arxiv.org/abs/2604.16600}{arXiv:2604.16600}.
+\bibitem{cooke} R.\ J.\ Cooke, M.\ Pettini and C.\ C.\ Steidel, ApJ \textbf{855}, 102 (2018).
+\bibitem{cai} R.-G.\ Cai and Z.-K.\ Wang, Res.\ Astron.\ Astrophys.\ \textbf{26}, 084011 (2026). \href{https://arxiv.org/abs/2606.20434}{arXiv:2606.20434}.
+\bibitem{fields} B.\ D.\ Fields, K.\ A.\ Olive, T.-H.\ Yeh and C.\ Young, JCAP \textbf{03}, 010 (2020).
+\bibitem{planckab} Planck Collaboration XXVII, A\&A \textbf{571}, A27 (2014).
+\bibitem{desidip} DESI Collaboration, Phys.\ Rev.\ Lett.\ (2025), \texttt{doi:10.1103/kgvk-d4dw}.
+\bibitem{eb} G.\ F.\ R.\ Ellis and J.\ E.\ Baldwin, MNRAS \textbf{206}, 377 (1984).
+\bibitem{bohme} L.\ B\"ohme et al., Phys.\ Rev.\ Lett.\ (2025), \texttt{doi:10.1103/6z32-3zf4}. \href{https://arxiv.org/abs/2509.16732}{arXiv:2509.16732}.
+\bibitem{secrest} N.\ Secrest, S.\ von Hausegger, M.\ Rameez, R.\ Mohayaee and S.\ Sarkar, Rev.\ Mod.\ Phys.\ \textbf{97}, 041001 (2025). \href{https://arxiv.org/abs/2505.23526}{arXiv:2505.23526}.
+\bibitem{bashir} B.\ Bashir, P.\ Chingangbam and S.\ Appleby, ApJ (2026). \href{https://arxiv.org/abs/2511.00822}{arXiv:2511.00822}.
+\end{thebibliography}
+\end{document}

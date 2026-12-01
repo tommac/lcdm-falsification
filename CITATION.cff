@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Multi-probe tests of constant dark energy, cosmic acceleration, ΛCDM concordance, and single-frame isotropy"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/lcdm-falsification"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24726673"
+keywords:
+  - "cosmology"
+  - "dark energy"
+  - "Type Ia supernovae"
+  - "baryon acoustic oscillations"
+  - "cosmic dipole anomaly"
+  - "Big Bang nucleosynthesis"
+preferred-citation:
+  type: generic
+  title: "Multi-probe tests of constant dark energy, cosmic acceleration, ΛCDM concordance, and single-frame isotropy"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24726673"

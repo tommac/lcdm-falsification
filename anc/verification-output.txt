@@ -1,0 +1,24 @@
+$ python3 anc/verify.py
+[OK] lcdm-falsification stdlib 3D quadratic-form check passed: chi2_Doppler=70.43, chi2_FreeCMB=54.31 (|v|=499.1 km/s).
+
+$ python3 anc/check_lcdm_falsification.py
+=== SECTION 1: Full STAT+SYS Pantheon+ + DESI DR2 + Planck + EH98 Lensing ===
+  Flat LCDM (uncorrected SNe)          | Om=0.3038 w0=-1.000 wa=+0.000 q0=-0.544 | BAO=13.87 SN=1207.42 tot=1225.21
+  w0waCDM (uncorrected SNe)            | Om=0.3096 w0=-0.874 wa=-0.455 q0=-0.405 | BAO=10.88 SN=1206.69 tot=1219.55
+  Flat LCDM (age -0.030 + mass step)   | Om=0.3070 w0=-1.000 wa=+0.000 q0=-0.539 | BAO=17.04 SN=1244.27 tot=1263.31
+  w0waCDM (age -0.030 + mass step)     | Om=0.3282 w0=-0.669 wa=-0.948 q0=-0.174 | BAO= 8.25 SN=1208.75 tot=1222.53
+  Flat LCDM (age -0.051 + mass step)   | Om=0.3092 w0=-1.000 wa=+0.000 q0=-0.536 | BAO=19.83 SN=1300.05 tot=1320.96
+  w0waCDM (age -0.051 + mass step)     | Om=0.3415 w0=-0.522 wa=-1.310 q0=-0.016 | BAO= 7.97 SN=1213.23 tot=1233.56
+  Non-accelerating today (q0 >= 0) [Uncorrected]: chi^2 = 1262.02 (Delta chi^2 = 42.47)
+  Non-accelerating today (q0 >= 0) [Prog-age (-0.051)]: chi^2 = 1233.63 (Delta chi^2 = 0.07)
+  Timescape checks: Pantheon+ STAT+SYS chi^2=1250.24 | DESI DR2 BAO bare chi^2=292.89/11 dof
+
+=== SECTION 2: Laboratory Neutrino & Nuclear Concordance (EH98 Lensing) ===
+  Normal Ordering (0.0587 eV): omitting Li chi^2=51.95 (4.39 sigma) | full 17 dof chi^2=70.75 (5.65 sigma)
+  Inverted Ordering (0.0995 eV): omitting Li chi^2=55.21 (4.65 sigma) | full 17 dof chi^2=73.92 (5.86 sigma)
+
+=== SECTION 3: 3D Vector & 1D Projected Cosmic Rest-Frame No-Go Tests ===
+  [Standard QSO error (81 km/s)] 3D Doppler (12 dof): chi^2=70.43 (6.32 sigma) | 3D Free CMB (9 dof): |v|=499.1 km/s at (250.2, 39.8), chi^2=54.31 (5.65 sigma)
+  [Clustering-inflated QSO error (131 km/s)] 3D Doppler (12 dof): chi^2=47.47 (4.62 sigma) | 3D Free CMB (9 dof): |v|=447.9 km/s at (253.1, 42.0), chi^2=41.74 (4.63 sigma)
+
+[OK] Saved figure to lcdm-falsification-figure.pdf
